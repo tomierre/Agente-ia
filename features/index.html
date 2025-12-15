@@ -1,0 +1,1759 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación completa del sistema de Retrieval-Augmented Generation para asistente de RR.HH.">
+      
+      
+        <meta name="author" content="TechCorp Development Team">
+      
+      
+        <link rel="canonical" href="https://github.com/tomierre/LLM-RRH/features/">
+      
+      
+        <link rel="prev" href="../rag-pipeline/">
+      
+      
+        <link rel="next" href="../instalacion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>Características - Sistema RAG TechCorp - Documentación Técnica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#caracteristicas-implementadas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Sistema RAG TechCorp - Documentación Técnica" class="md-header__button md-logo" aria-label="Sistema RAG TechCorp - Documentación Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistema RAG TechCorp - Documentación Técnica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Características
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tomierre/LLM-RRH" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tomierre/LLM-RRH
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../arquitectura/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Arquitectura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tecnologias/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tecnologías
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../backend/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backend
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../frontend/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Frontend
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rag-pipeline/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pipeline RAG
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Características
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../instalacion/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Instalación
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../uso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de Uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Sistema RAG TechCorp - Documentación Técnica" class="md-nav__button md-logo" aria-label="Sistema RAG TechCorp - Documentación Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Sistema RAG TechCorp - Documentación Técnica
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tomierre/LLM-RRH" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tomierre/LLM-RRH
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tecnologias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tecnologías
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Características
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Características
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#funcionalidades-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionalidades Principales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funcionalidades Principales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sistema-rag-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sistema RAG Completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-interfaz-de-usuario-moderna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Interfaz de Usuario Moderna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-efecto-de-escritura-typing-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Efecto de Escritura (Typing Effect)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-renderizado-de-markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Renderizado de Markdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-sugerencias-contextuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sugerencias Contextuales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-memoria-de-conversacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Memoria de Conversación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-validacion-y-manejo-de-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Validación y Manejo de Errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-persistencia-de-vector-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Persistencia de Vector Store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-configuracion-flexible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Configuración Flexible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-cors-configurado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. CORS Configurado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-de-uxui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características de UX/UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Características de UX/UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diseno-visual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diseño Visual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interactividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accesibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características Técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Características Técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-no-implementadas-futuras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características No Implementadas (Futuras)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Características No Implementadas (Futuras)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pendientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mejoras-potenciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mejoras Potenciales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metricas-de-calidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métricas de Calidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métricas de Calidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#respuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Respuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rendimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiencia-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiencia de Usuario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#funcionalidades-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionalidades Principales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funcionalidades Principales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sistema-rag-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sistema RAG Completo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-interfaz-de-usuario-moderna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Interfaz de Usuario Moderna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-efecto-de-escritura-typing-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Efecto de Escritura (Typing Effect)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-renderizado-de-markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Renderizado de Markdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-sugerencias-contextuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sugerencias Contextuales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-memoria-de-conversacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Memoria de Conversación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-validacion-y-manejo-de-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Validación y Manejo de Errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-persistencia-de-vector-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Persistencia de Vector Store
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-configuracion-flexible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Configuración Flexible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-cors-configurado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. CORS Configurado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-de-uxui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características de UX/UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Características de UX/UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diseno-visual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diseño Visual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interactividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactividad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accesibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características Técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Características Técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-no-implementadas-futuras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características No Implementadas (Futuras)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Características No Implementadas (Futuras)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pendientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mejoras-potenciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mejoras Potenciales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metricas-de-calidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métricas de Calidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métricas de Calidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#respuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Respuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rendimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiencia-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiencia de Usuario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="caracteristicas-implementadas">Características Implementadas<a class="headerlink" href="#caracteristicas-implementadas" title="Permanent link">&para;</a></h1>
+<h2 id="funcionalidades-principales">Funcionalidades Principales<a class="headerlink" href="#funcionalidades-principales" title="Permanent link">&para;</a></h2>
+<h3 id="1-sistema-rag-completo">1. Sistema RAG Completo<a class="headerlink" href="#1-sistema-rag-completo" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Pipeline completo de Retrieval-Augmented Generation</p>
+<p><strong>Características</strong>:
+- Carga automática de documentos Markdown
+- Fragmentación inteligente respetando estructura
+- Generación de embeddings con Google
+- Almacenamiento vectorial persistente con ChromaDB
+- Recuperación semántica con MMR (Maximum Marginal Relevance)
+- Generación de respuestas contextualizadas con Gemini</p>
+<p><strong>Beneficios</strong>:
+- Respuestas basadas en conocimiento real
+- No alucinaciones fuera del contexto
+- Información actualizada desde documentos</p>
+<h3 id="2-interfaz-de-usuario-moderna">2. Interfaz de Usuario Moderna<a class="headerlink" href="#2-interfaz-de-usuario-moderna" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Frontend React con diseño moderno</p>
+<p><strong>Características</strong>:
+- Diseño neumórfico con sombras suaves
+- Gradientes modernos en elementos clave
+- Animaciones fluidas
+- Responsive design para móviles
+- Scroll automático durante conversación</p>
+<p><strong>Componentes Visuales</strong>:
+- Chat container con bordes redondeados
+- Burbujas de mensaje diferenciadas (usuario/asistente)
+- Icono del asistente con gradiente
+- Input con efectos de focus
+- Botón de envío circular minimalista</p>
+<h3 id="3-efecto-de-escritura-typing-effect">3. Efecto de Escritura (Typing Effect)<a class="headerlink" href="#3-efecto-de-escritura-typing-effect" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Animación de texto caracter por caracter</p>
+<p><strong>Características</strong>:
+- Velocidad configurable (30ms por carácter)
+- Pausas naturales en puntuación:
+  - Puntos, exclamaciones, interrogaciones: 8x velocidad
+  - Comas, punto y coma: 3x velocidad
+- Pausas en estructura:
+  - Saltos de línea: 3x velocidad
+  - Antes de viñetas: 4x velocidad
+  - Antes de headers: 2x velocidad
+- Cursor parpadeante durante escritura
+- Fade-in suave de texto</p>
+<p><strong>Hook Personalizado</strong>: <code>useTypingEffect</code></p>
+<p><strong>Beneficios</strong>:
+- Experiencia más natural y conversacional
+- Mejor percepción de "inteligencia"
+- Mayor engagement del usuario</p>
+<h3 id="4-renderizado-de-markdown">4. Renderizado de Markdown<a class="headerlink" href="#4-renderizado-de-markdown" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Soporte completo de Markdown en respuestas</p>
+<p><strong>Soporta</strong>:
+- Headers (<code>#</code>, <code>##</code>, <code>###</code>)
+- Listas ordenadas y no ordenadas
+- Negritas (<code>**texto**</code>)
+- Código inline (<code>`código`</code>)
+- Párrafos y saltos de línea
+- Estructura compleja anidada</p>
+<p><strong>Librería</strong>: <code>react-markdown</code></p>
+<p><strong>Estilos Personalizados</strong>:
+- Headers con tamaños diferenciados
+- Listas con espaciado adecuado
+- Negritas con peso de fuente aumentado
+- Código con fondo gris</p>
+<h3 id="5-sugerencias-contextuales">5. Sugerencias Contextuales<a class="headerlink" href="#5-sugerencias-contextuales" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Generación automática de preguntas de seguimiento</p>
+<p><strong>Características</strong>:
+- Generación con LLM basada en respuesta y pregunta
+- 2-3 sugerencias por respuesta
+- Aparecen después de que termina de escribir
+- Animación de fade-in
+- Clickeables para enviar como pregunta</p>
+<p><strong>Proceso</strong>:
+1. Backend genera sugerencias con <code>generate_contextual_suggestions()</code>
+2. Frontend recibe sugerencias en response
+3. Se muestran después de completar typing effect
+4. Usuario puede hacer clic para enviar</p>
+<p><strong>Fallback</strong>:
+- Si falla generación con LLM, usa sugerencias por defecto
+- Basadas en keywords detectadas</p>
+<p><strong>Beneficios</strong>:
+- Guía al usuario en la conversación
+- Descubre funcionalidades del sistema
+- Mejora experiencia de usuario</p>
+<h3 id="6-memoria-de-conversacion">6. Memoria de Conversación<a class="headerlink" href="#6-memoria-de-conversacion" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Contexto mantenido entre interacciones</p>
+<p><strong>Características</strong>:
+- Historial enviado al backend en cada request
+- Últimas 4 interacciones incluidas
+- Mejora comprensión de preguntas de seguimiento
+- Expansión de términos basada en historial</p>
+<p><strong>Implementación</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">recentHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">messages</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="o">-</span><span class="mf">4</span><span class="p">).</span><span class="nx">map</span><span class="p">(</span><span class="nx">msg</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="nx">msg</span><span class="p">.</span><span class="nx">role</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="nx">msg</span><span class="p">.</span><span class="nx">content</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}))</span>
+</code></pre></div></p>
+<p><strong>Uso en Backend</strong>:
+- Mejora query expansion
+- Contexto para recuperación
+- Mejor generación de sugerencias</p>
+<p><strong>Limitaciones Actuales</strong>:
+- Solo memoria en sesión (no persiste)
+- Máximo 4 interacciones de historial</p>
+<h3 id="7-validacion-y-manejo-de-errores">7. Validación y Manejo de Errores<a class="headerlink" href="#7-validacion-y-manejo-de-errores" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Validación robusta en backend y frontend</p>
+<p><strong>Backend</strong>:
+- Validación de mensaje vacío
+- Manejo de errores de procesamiento
+- Mensajes de error descriptivos
+- Logging de errores</p>
+<p><strong>Frontend</strong>:
+- Validación de input antes de enviar
+- Manejo de errores de red
+- Mensajes de error amigables
+- No bloquea interfaz en errores</p>
+<h3 id="8-persistencia-de-vector-store">8. Persistencia de Vector Store<a class="headerlink" href="#8-persistencia-de-vector-store" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: ChromaDB persiste entre reinicios</p>
+<p><strong>Características</strong>:
+- Embeddings almacenados localmente
+- No requiere regenerar en cada inicio
+- Búsqueda rápida desde disco
+- Actualización automática al agregar documentos</p>
+<p><strong>Ubicación</strong>: <code>/chroma_db</code></p>
+<p><strong>Ventajas</strong>:
+- Inicio rápido del backend
+- No consume cuota de API innecesariamente
+- Historial de embeddings mantenido</p>
+<h3 id="9-configuracion-flexible">9. Configuración Flexible<a class="headerlink" href="#9-configuracion-flexible" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Variables de entorno y configuración centralizada</p>
+<p><strong>Características</strong>:
+- Variables de entorno desde <code>.env</code>
+- Validación de API key al inicio
+- Creación automática de directorios
+- Configuración centralizada en <code>config.py</code></p>
+<p><strong>Seguridad</strong>:
+- <code>.env</code> en <code>.gitignore</code>
+- No se exponen credenciales
+- Validación estricta de variables requeridas</p>
+<h3 id="10-cors-configurado">10. CORS Configurado<a class="headerlink" href="#10-cors-configurado" title="Permanent link">&para;</a></h3>
+<p>✅ <strong>Implementado</strong>: Soporte para múltiples puertos de desarrollo</p>
+<p><strong>Puertos Permitidos</strong>:
+- <code>localhost:5173</code> (Vite default)
+- <code>localhost:5174</code> (Vite alternate)
+- <code>localhost:3000</code> (React default)
+- <code>127.0.0.1</code> equivalents</p>
+<p><strong>Configuración</strong>:
+- Credenciales habilitadas
+- Todos los métodos HTTP
+- Todos los headers</p>
+<h2 id="caracteristicas-de-uxui">Características de UX/UI<a class="headerlink" href="#caracteristicas-de-uxui" title="Permanent link">&para;</a></h2>
+<h3 id="diseno-visual">Diseño Visual<a class="headerlink" href="#diseno-visual" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Fondo</strong>: Gradiente moderno con patrones sutiles</li>
+<li><strong>Chat Container</strong>: Neumorfismo con sombras suaves</li>
+<li><strong>Mensajes</strong>: Diferenciación clara usuario/asistente</li>
+<li><strong>Iconos</strong>: SVG personalizados</li>
+<li><strong>Animaciones</strong>: Transiciones suaves en todas las interacciones</li>
+</ul>
+<h3 id="interactividad">Interactividad<a class="headerlink" href="#interactividad" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Hover Effects</strong>: En botones y sugerencias</li>
+<li><strong>Focus States</strong>: En input y elementos interactivos</li>
+<li><strong>Loading States</strong>: Indicadores visuales durante carga</li>
+<li><strong>Scroll Automático</strong>: Durante escritura y nuevos mensajes</li>
+</ul>
+<h3 id="accesibilidad">Accesibilidad<a class="headerlink" href="#accesibilidad" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Contraste</strong>: Colores con buen contraste</li>
+<li><strong>Tamaños</strong>: Fuentes legibles</li>
+<li><strong>Estados</strong>: Estados claros de elementos interactivos</li>
+<li><strong>Responsive</strong>: Adaptación a diferentes tamaños de pantalla</li>
+</ul>
+<h2 id="caracteristicas-tecnicas">Características Técnicas<a class="headerlink" href="#caracteristicas-tecnicas" title="Permanent link">&para;</a></h2>
+<h3 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>API REST</strong>: Endpoint único <code>/api/chat</code></li>
+<li><strong>Async/Await</strong>: Procesamiento asíncrono</li>
+<li><strong>Validación</strong>: Pydantic para request/response</li>
+<li><strong>Documentación</strong>: Swagger/OpenAPI automática</li>
+<li><strong>Logging</strong>: Información de debug útil</li>
+</ul>
+<h3 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Hooks Personalizados</strong>: <code>useTypingEffect</code></li>
+<li><strong>Componentes Reutilizables</strong>: <code>AssistantMessage</code></li>
+<li><strong>Estado Local</strong>: Gestión eficiente con React hooks</li>
+<li><strong>Optimizaciones</strong>: useRef para referencias, useEffect para efectos</li>
+</ul>
+<h3 id="pipeline-rag">Pipeline RAG<a class="headerlink" href="#pipeline-rag" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Query Expansion</strong>: Mejora recuperación</li>
+<li><strong>MMR</strong>: Diversidad en chunks recuperados</li>
+<li><strong>Validación de Respuestas</strong>: Evita respuestas genéricas</li>
+<li><strong>Metadata</strong>: Información útil en chunks</li>
+<li><strong>Debugging</strong>: Logs detallados</li>
+</ul>
+<h2 id="caracteristicas-no-implementadas-futuras">Características No Implementadas (Futuras)<a class="headerlink" href="#caracteristicas-no-implementadas-futuras" title="Permanent link">&para;</a></h2>
+<h3 id="pendientes">Pendientes<a class="headerlink" href="#pendientes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>❌ Autenticación de usuarios</li>
+<li>❌ Persistencia de conversaciones en base de datos</li>
+<li>❌ Múltiples idiomas</li>
+<li>❌ Exportación de conversaciones</li>
+<li>❌ Historial de conversaciones anteriores</li>
+<li>❌ Búsqueda en historial</li>
+<li>❌ Feedback de calidad de respuestas</li>
+<li>❌ Rate limiting</li>
+<li>❌ Caché de respuestas</li>
+<li>❌ Métricas y analytics</li>
+</ul>
+<h3 id="mejoras-potenciales">Mejoras Potenciales<a class="headerlink" href="#mejoras-potenciales" title="Permanent link">&para;</a></h3>
+<ul>
+<li>🔄 Re-ranking de chunks</li>
+<li>🔄 Chunk size dinámico</li>
+<li>🔄 Múltiples modelos LLM con fallback</li>
+<li>🔄 Fine-tuning del prompt</li>
+<li>🔄 WebSocket para respuestas en tiempo real</li>
+<li>🔄 Streaming de respuestas</li>
+<li>🔄 Modo oscuro/claro</li>
+<li>🔄 Personalización de UI</li>
+</ul>
+<h2 id="metricas-de-calidad">Métricas de Calidad<a class="headerlink" href="#metricas-de-calidad" title="Permanent link">&para;</a></h2>
+<h3 id="respuestas">Respuestas<a class="headerlink" href="#respuestas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Precisión</strong>: Basadas en contexto recuperado</li>
+<li><strong>Relevancia</strong>: Chunks relevantes recuperados</li>
+<li><strong>Formato</strong>: Markdown bien estructurado</li>
+<li><strong>Completitud</strong>: Respuestas completas cuando hay información</li>
+</ul>
+<h3 id="rendimiento">Rendimiento<a class="headerlink" href="#rendimiento" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Tiempo de Respuesta</strong>: ~2-5 segundos (depende de API)</li>
+<li><strong>Inicio del Backend</strong>: ~5-10 segundos (carga de documentos)</li>
+<li><strong>Búsqueda Vectorial</strong>: &lt;100ms (ChromaDB local)</li>
+</ul>
+<h3 id="experiencia-de-usuario">Experiencia de Usuario<a class="headerlink" href="#experiencia-de-usuario" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Interfaz</strong>: Moderna y atractiva</li>
+<li><strong>Animaciones</strong>: Suaves y naturales</li>
+<li><strong>Feedback</strong>: Claro en todas las acciones</li>
+<li><strong>Errores</strong>: Manejo amigable</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.annotate"], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2153 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación completa del sistema de Retrieval-Augmented Generation para asistente de RR.HH.">
+      
+      
+        <meta name="author" content="TechCorp Development Team">
+      
+      
+        <link rel="canonical" href="https://github.com/tomierre/LLM-RRH/rag-pipeline/">
+      
+      
+        <link rel="prev" href="../frontend/">
+      
+      
+        <link rel="next" href="../features/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>Pipeline RAG - Sistema RAG TechCorp - Documentación Técnica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pipeline-rag-detalles-tecnicos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Sistema RAG TechCorp - Documentación Técnica" class="md-header__button md-logo" aria-label="Sistema RAG TechCorp - Documentación Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistema RAG TechCorp - Documentación Técnica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pipeline RAG
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="purple"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tomierre/LLM-RRH" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tomierre/LLM-RRH
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../arquitectura/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Arquitectura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tecnologias/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tecnologías
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../backend/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backend
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../frontend/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Frontend
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pipeline RAG
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../features/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Características
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../instalacion/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Instalación
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../uso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de Uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Sistema RAG TechCorp - Documentación Técnica" class="md-nav__button md-logo" aria-label="Sistema RAG TechCorp - Documentación Técnica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Sistema RAG TechCorp - Documentación Técnica
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tomierre/LLM-RRH" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tomierre/LLM-RRH
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tecnologias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tecnologías
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline RAG
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vision-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visión General
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-del-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura del Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#componentes-del-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes del Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Componentes del Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-carga-de-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Carga de Documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fragmentacion-de-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fragmentación de Documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-generacion-de-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generación de Embeddings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-almacenamiento-vectorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Almacenamiento Vectorial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-retriever-maximum-marginal-relevance-mmr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Retriever - Maximum Marginal Relevance (MMR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-prompt-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Prompt Template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-chain-de-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Chain de QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#procesamiento-de-consultas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procesamiento de Consultas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Procesamiento de Consultas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funcion-query_rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Función: query_rag()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Función: query_rag()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-expansion-de-terminos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Expansión de Términos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-mejora-con-historial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Mejora con Historial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-recuperacion-de-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Recuperación de Documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-extraccion-de-keywords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Extracción de Keywords
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-ejecucion-del-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ejecución del Chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-validacion-de-respuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validación de Respuesta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generacion-de-sugerencias-contextuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generación de Sugerencias Contextuales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generación de Sugerencias Contextuales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funcion-generate_contextual_suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Función: generate_contextual_suggestions()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Función: generate_contextual_suggestions()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prompt-para-sugerencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prompt para Sugerencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-generacion-con-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Generación con LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-parsing-de-sugerencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Parsing de Sugerencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizaciones-implementadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimizaciones Implementadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimizaciones Implementadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-query-expansion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Query Expansion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-contexto-de-conversacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Contexto de Conversación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-validacion-de-respuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Validación de Respuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-metadata-en-chunks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Metadata en Chunks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-mmr-para-diversidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. MMR para Diversidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracion-del-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración del LLM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistencia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persistencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chromadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChromaDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reinicializacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reinicialización
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debugging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Debugging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logs-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logs Disponibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#informacion-de-debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Información de Debug
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitaciones-actuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones Actuales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mejoras-futuras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mejoras Futuras
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Características
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vision-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visión General
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-del-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura del Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#componentes-del-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes del Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Componentes del Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-carga-de-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Carga de Documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-fragmentacion-de-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fragmentación de Documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-generacion-de-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generación de Embeddings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-almacenamiento-vectorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Almacenamiento Vectorial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-retriever-maximum-marginal-relevance-mmr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Retriever - Maximum Marginal Relevance (MMR)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-prompt-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Prompt Template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-chain-de-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Chain de QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#procesamiento-de-consultas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procesamiento de Consultas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Procesamiento de Consultas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funcion-query_rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Función: query_rag()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Función: query_rag()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-expansion-de-terminos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Expansión de Términos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-mejora-con-historial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Mejora con Historial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-recuperacion-de-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Recuperación de Documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-extraccion-de-keywords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Extracción de Keywords
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-ejecucion-del-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ejecución del Chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-validacion-de-respuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validación de Respuesta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generacion-de-sugerencias-contextuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generación de Sugerencias Contextuales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generación de Sugerencias Contextuales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funcion-generate_contextual_suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Función: generate_contextual_suggestions()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Función: generate_contextual_suggestions()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prompt-para-sugerencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prompt para Sugerencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-generacion-con-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Generación con LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-parsing-de-sugerencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Parsing de Sugerencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizaciones-implementadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimizaciones Implementadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimizaciones Implementadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-query-expansion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Query Expansion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-contexto-de-conversacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Contexto de Conversación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-validacion-de-respuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Validación de Respuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-metadata-en-chunks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Metadata en Chunks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-mmr-para-diversidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. MMR para Diversidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracion-del-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración del LLM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistencia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persistencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chromadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChromaDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reinicializacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reinicialización
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debugging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Debugging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logs-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logs Disponibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#informacion-de-debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Información de Debug
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitaciones-actuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitaciones Actuales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mejoras-futuras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mejoras Futuras
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="pipeline-rag-detalles-tecnicos">Pipeline RAG - Detalles Técnicos<a class="headerlink" href="#pipeline-rag-detalles-tecnicos" title="Permanent link">&para;</a></h1>
+<h2 id="vision-general">Visión General<a class="headerlink" href="#vision-general" title="Permanent link">&para;</a></h2>
+<p>El pipeline RAG (Retrieval-Augmented Generation) es el núcleo del sistema. Combina recuperación semántica de documentos con generación de texto usando un LLM, garantizando que las respuestas estén basadas en el conocimiento almacenado.</p>
+<h2 id="arquitectura-del-pipeline">Arquitectura del Pipeline<a class="headerlink" href="#arquitectura-del-pipeline" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>graph LR
+    A[Documentos Markdown] --&gt;|Carga| B[TextLoader]
+    B --&gt;|Fragmentación| C[RecursiveCharacterTextSplitter]
+    C --&gt;|Embeddings| D[GoogleGenerativeAIEmbeddings]
+    D --&gt;|Almacenamiento| E[ChromaDB]
+    F[Consulta Usuario] --&gt;|Embedding| D
+    D --&gt;|Búsqueda| E
+    E --&gt;|Chunks Relevantes| G[Retriever MMR]
+    G --&gt;|Contexto| H[Prompt Template]
+    H --&gt;|Generación| I[Gemini LLM]
+    I --&gt;|Respuesta| J[Usuario]</code></pre>
+<h2 id="componentes-del-pipeline">Componentes del Pipeline<a class="headerlink" href="#componentes-del-pipeline" title="Permanent link">&para;</a></h2>
+<h3 id="1-carga-de-documentos">1. Carga de Documentos<a class="headerlink" href="#1-carga-de-documentos" title="Permanent link">&para;</a></h3>
+<p><strong>Función</strong>: <code>initialize_rag_pipeline()</code></p>
+<p><strong>Proceso</strong>:
+1. Busca archivos <code>.md</code> en <code>/knowledge</code>
+2. Carga cada archivo con <code>TextLoader</code>
+3. Combina todos los documentos</p>
+<p><strong>Código</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">md_files</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">knowledge_path</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;**/*.md&quot;</span><span class="p">))</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span> <span class="n">md_file</span> <span class="ow">in</span> <span class="n">md_files</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">loader</span> <span class="o">=</span> <span class="n">TextLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">md_file</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">docs</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">documents</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span>
+</code></pre></div></p>
+<p><strong>Ventajas de TextLoader</strong>:
+- Simple y directo
+- No requiere dependencias adicionales
+- Soporte UTF-8 nativo</p>
+<h3 id="2-fragmentacion-de-documentos">2. Fragmentación de Documentos<a class="headerlink" href="#2-fragmentacion-de-documentos" title="Permanent link">&para;</a></h3>
+<p><strong>Herramienta</strong>: <code>RecursiveCharacterTextSplitter</code></p>
+<p><strong>Parámetros Configurados</strong>:
+- <code>chunk_size</code>: 600 caracteres
+- <code>chunk_overlap</code>: 100 caracteres
+- <code>separators</code>: Prioriza estructura Markdown</p>
+<p><strong>Separadores (en orden de prioridad)</strong>:
+1. <code>"\n## "</code> - Headers principales
+2. <code>"\n### "</code> - Subheaders
+3. <code>"\n\n"</code> - Párrafos
+4. <code>"\n"</code> - Líneas
+5. <code>". "</code> - Oraciones
+6. <code>" "</code> - Palabras
+7. <code>""</code> - Caracteres</p>
+<p><strong>Razón de los Parámetros</strong>:
+- <strong>600 caracteres</strong>: Balance entre contexto y precisión
+- <strong>100 caracteres overlap</strong>: Mantiene contexto entre chunks
+- <strong>Separadores Markdown</strong>: Respeta estructura del documento</p>
+<p><strong>Metadata Agregada</strong>:
+- <code>section</code>: Nombre de la sección (extraído de headers)
+- <code>chunk_index</code>: Índice del chunk</p>
+<h3 id="3-generacion-de-embeddings">3. Generación de Embeddings<a class="headerlink" href="#3-generacion-de-embeddings" title="Permanent link">&para;</a></h3>
+<p><strong>Modelo</strong>: <code>models/embedding-001</code> (Google)</p>
+<p><strong>Características</strong>:
+- Embeddings de 768 dimensiones
+- Optimizado para español
+- API de Google Generative AI</p>
+<p><strong>Proceso</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">embeddings</span> <span class="o">=</span> <span class="n">GoogleGenerativeAIEmbeddings</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;models/embedding-001&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">google_api_key</span><span class="o">=</span><span class="n">GEMINI_API_KEY</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
+</code></pre></div></p>
+<h3 id="4-almacenamiento-vectorial">4. Almacenamiento Vectorial<a class="headerlink" href="#4-almacenamiento-vectorial" title="Permanent link">&para;</a></h3>
+<p><strong>Base de datos</strong>: ChromaDB</p>
+<p><strong>Ubicación</strong>: <code>/chroma_db</code></p>
+<p><strong>Características</strong>:
+- Persistente entre reinicios
+- Búsqueda semántica eficiente
+- Metadata asociada a cada vector</p>
+<p><strong>Creación</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">vectorstore</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">documents</span><span class="o">=</span><span class="n">splits</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">embedding</span><span class="o">=</span><span class="n">embeddings</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">persist_directory</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">CHROMA_DB_DIR</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
+</code></pre></div></p>
+<h3 id="5-retriever-maximum-marginal-relevance-mmr">5. Retriever - Maximum Marginal Relevance (MMR)<a class="headerlink" href="#5-retriever-maximum-marginal-relevance-mmr" title="Permanent link">&para;</a></h3>
+<p><strong>Tipo</strong>: MMR (Maximum Marginal Relevance)</p>
+<p><strong>Configuración</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">search_type</span><span class="o">=</span><span class="s2">&quot;mmr&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>              <span class="c1"># Chunks a retornar</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="s2">&quot;fetch_k&quot;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>       <span class="c1"># Candidatos a considerar</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="s2">&quot;lambda_mult&quot;</span><span class="p">:</span> <span class="mf">0.5</span>   <span class="c1"># Balance relevancia/diversidad</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">}</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span>
+</code></pre></div></p>
+<p><strong>Parámetros Explicados</strong>:
+- <strong>k=8</strong>: Retorna 8 chunks más relevantes
+- <strong>fetch_k=20</strong>: Considera 20 candidatos para MMR
+- <strong>lambda_mult=0.5</strong>: Balance entre relevancia (1.0) y diversidad (0.0)</p>
+<p><strong>Ventajas de MMR</strong>:
+- Evita chunks redundantes
+- Mejora diversidad de información
+- Mantiene relevancia alta</p>
+<h3 id="6-prompt-template">6. Prompt Template<a class="headerlink" href="#6-prompt-template" title="Permanent link">&para;</a></h3>
+<p><strong>Rol del Asistente</strong>: "Asistente de Desarrollo de Proyectos TechCorp"</p>
+<p><strong>Características del Prompt</strong>:
+- Instrucciones claras sobre comportamiento
+- Adaptación a tipo de pregunta (lista vs. detalle)
+- Formato Markdown requerido
+- Manejo de casos sin información</p>
+<p><strong>Estructura</strong>:
+1. <strong>Rol y contexto</strong>
+2. <strong>Instrucciones de comportamiento</strong>
+3. <strong>Reglas de formato</strong>
+4. <strong>Ejemplo de formato</strong>
+5. <strong>Contexto recuperado</strong>
+6. <strong>Pregunta del usuario</strong></p>
+<h3 id="7-chain-de-qa">7. Chain de QA<a class="headerlink" href="#7-chain-de-qa" title="Permanent link">&para;</a></h3>
+<p><strong>Tipo</strong>: <code>RetrievalQA</code> con <code>chain_type="stuff"</code></p>
+<p><strong>Configuración</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qa_chain</span> <span class="o">=</span> <span class="n">RetrievalQA</span><span class="o">.</span><span class="n">from_chain_type</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">chain_type</span><span class="o">=</span><span class="s2">&quot;stuff&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">retriever</span><span class="o">=</span><span class="n">retriever</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">return_source_documents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">chain_type_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="n">PROMPT</span><span class="p">}</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
+</code></pre></div></p>
+<p><strong>chain_type="stuff"</strong>:
+- Combina todos los chunks en un solo contexto
+- Eficiente para documentos pequeños/medianos
+- Mejor calidad de respuesta</p>
+<h2 id="procesamiento-de-consultas">Procesamiento de Consultas<a class="headerlink" href="#procesamiento-de-consultas" title="Permanent link">&para;</a></h2>
+<h3 id="funcion-query_rag">Función: query_rag()<a class="headerlink" href="#funcion-query_rag" title="Permanent link">&para;</a></h3>
+<p><strong>Parámetros</strong>:
+- <code>question</code>: Pregunta del usuario
+- <code>conversation_history</code>: Historial de conversación (opcional)</p>
+<p><strong>Proceso Detallado</strong>:</p>
+<h4 id="1-expansion-de-terminos">1. Expansión de Términos<a class="headerlink" href="#1-expansion-de-terminos" title="Permanent link">&para;</a></h4>
+<p><strong>Objetivo</strong>: Mejorar recuperación cuando usuario usa términos diferentes</p>
+<p><strong>Mapeo de términos</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">query_expansions</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">&quot;valor&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;valores&quot;</span><span class="p">,</span> <span class="s2">&quot;valores fundamentales&quot;</span><span class="p">,</span> <span class="s2">&quot;principios&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">&quot;proceso de selección&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;proceso selección&quot;</span><span class="p">,</span> <span class="s2">&quot;contratación&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="s2">&quot;selección&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;proceso selección&quot;</span><span class="p">,</span> <span class="s2">&quot;contratación&quot;</span><span class="p">,</span> <span class="s2">&quot;reclutamiento&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">&quot;requisitos&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;requisitos generales&quot;</span><span class="p">,</span> <span class="s2">&quot;requisitos contratación&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="s2">&quot;vacaciones&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;políticas vacaciones&quot;</span><span class="p">,</span> <span class="s2">&quot;días hábiles&quot;</span><span class="p">,</span> <span class="s2">&quot;licencias&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="s2">&quot;evaluación&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;evaluación desempeño&quot;</span><span class="p">,</span> <span class="s2">&quot;políticas evaluación&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
+</code></pre></div></p>
+<h4 id="2-mejora-con-historial">2. Mejora con Historial<a class="headerlink" href="#2-mejora-con-historial" title="Permanent link">&para;</a></h4>
+<p><strong>Uso del historial</strong>:
+- Toma últimas 2 interacciones
+- Extrae términos relacionados
+- Agrega contexto a la query</p>
+<p><strong>Código</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">if</span> <span class="n">conversation_history</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">history_text</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">conversation_history</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]])</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">word</span> <span class="ow">in</span> <span class="n">history_text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;valor&quot;</span><span class="p">,</span> <span class="s2">&quot;proceso&quot;</span><span class="p">,</span> <span class="s2">&quot;requisito&quot;</span><span class="p">]):</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="n">enhanced_question</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">history_text</span><span class="p">[:</span><span class="mi">100</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div></p>
+<h4 id="3-recuperacion-de-documentos">3. Recuperación de Documentos<a class="headerlink" href="#3-recuperacion-de-documentos" title="Permanent link">&para;</a></h4>
+<p><strong>Proceso</strong>:
+1. Genera embedding de pregunta mejorada
+2. Busca en ChromaDB usando MMR
+3. Retorna 8 chunks más relevantes</p>
+<p><strong>Debug</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[DEBUG] Chunks recuperados: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">relevant_docs</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">doc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">relevant_docs</span><span class="p">[:</span><span class="mi">3</span><span class="p">]):</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">preview</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">page_content</span><span class="p">[:</span><span class="mi">150</span><span class="p">]</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">section</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;section&quot;</span><span class="p">,</span> <span class="s2">&quot;N/A&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Chunk </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2"> [Sección: </span><span class="si">{</span><span class="n">section</span><span class="si">}</span><span class="s2">]: </span><span class="si">{</span><span class="n">preview</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+</code></pre></div></p>
+<h4 id="4-extraccion-de-keywords">4. Extracción de Keywords<a class="headerlink" href="#4-extraccion-de-keywords" title="Permanent link">&para;</a></h4>
+<p><strong>Función</strong>: <code>extract_keywords()</code></p>
+<p><strong>Keywords detectadas</strong>:
+- <code>SOLO_LISTA</code>: Para preguntas que piden solo listar
+- <code>DETALLES</code>: Para preguntas que piden detalles
+- <code>VALORES</code>: Relacionado con valores
+- <code>PROCESO</code>: Relacionado con procesos</p>
+<p><strong>Uso</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">if</span> <span class="s2">&quot;SOLO_LISTA&quot;</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">question_with_instruction</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2"> [IMPORTANTE: Responde SOLO con una lista...]&quot;</span>
+</code></pre></div></p>
+<h4 id="5-ejecucion-del-chain">5. Ejecución del Chain<a class="headerlink" href="#5-ejecucion-del-chain" title="Permanent link">&para;</a></h4>
+<p><strong>Proceso</strong>:
+1. Construye contexto con chunks recuperados
+2. Formatea prompt con contexto y pregunta
+3. Envía a Gemini LLM
+4. Recibe respuesta generada</p>
+<h4 id="6-validacion-de-respuesta">6. Validación de Respuesta<a class="headerlink" href="#6-validacion-de-respuesta" title="Permanent link">&para;</a></h4>
+<p><strong>Verificaciones</strong>:
+- Respuesta no vacía
+- Respuesta tiene longitud mínima
+- Respuesta no es genérica "no tengo info"</p>
+<p><strong>Manejo de "No tengo información"</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">if</span> <span class="s2">&quot;No tengo esa información&quot;</span> <span class="ow">in</span> <span class="n">response</span><span class="p">:</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="c1"># Verifica si realmente hay contenido relevante</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="c1"># Si hay, extrae información directamente</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="c1"># Si no hay, retorna mensaje estándar</span>
+</code></pre></div></p>
+<p><strong>Extracción directa</strong>:
+Si el LLM dice "no tengo info" pero hay chunks relevantes:
+1. Extrae contenido de chunks
+2. Usa LLM para resumir contexto
+3. Retorna resumen</p>
+<h2 id="generacion-de-sugerencias-contextuales">Generación de Sugerencias Contextuales<a class="headerlink" href="#generacion-de-sugerencias-contextuales" title="Permanent link">&para;</a></h2>
+<h3 id="funcion-generate_contextual_suggestions">Función: generate_contextual_suggestions()<a class="headerlink" href="#funcion-generate_contextual_suggestions" title="Permanent link">&para;</a></h3>
+<p><strong>Parámetros</strong>:
+- <code>response</code>: Respuesta del asistente
+- <code>question</code>: Pregunta original</p>
+<p><strong>Proceso</strong>:</p>
+<h4 id="1-prompt-para-sugerencias">1. Prompt para Sugerencias<a class="headerlink" href="#1-prompt-para-sugerencias" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">suggestion_prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;Basándote en la siguiente conversación...</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="s2">Pregunta del usuario: </span><span class="si">{</span><span class="n">question</span><span class="si">}</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="s2">Respuesta del asistente: </span><span class="si">{</span><span class="n">response</span><span class="p">[:</span><span class="mi">300</span><span class="p">]</span><span class="si">}</span><span class="s2">...</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="s2">Genera preguntas de seguimiento que:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s2">1. Profundicen en el tema mencionado</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s2">2. Pidan detalles específicos</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="s2">3. Explore aspectos relacionados</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="s2">&quot;&quot;&quot;</span>
+</code></pre></div>
+<h4 id="2-generacion-con-llm">2. Generación con LLM<a class="headerlink" href="#2-generacion-con-llm" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">suggestion_prompt</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="3-parsing-de-sugerencias">3. Parsing de Sugerencias<a class="headerlink" href="#3-parsing-de-sugerencias" title="Permanent link">&para;</a></h4>
+<p><strong>Proceso</strong>:
+1. Divide respuesta por líneas
+2. Limpia viñetas y números
+3. Valida longitud (10-100 caracteres)
+4. Asegura formato de pregunta (<code>?</code>)
+5. Capitaliza primera letra</p>
+<p><strong>Código</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">suggestions_text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;- •*1234567890. &#39;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="k">if</span> <span class="n">line</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;?&#39;</span><span class="p">):</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>            <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;?&#39;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="k">if</span> <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">islower</span><span class="p">():</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>            <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="n">line</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+</code></pre></div></p>
+<h4 id="4-fallback">4. Fallback<a class="headerlink" href="#4-fallback" title="Permanent link">&para;</a></h4>
+<p>Si falla la generación con LLM:
+- Usa sugerencias por defecto basadas en keywords
+- Mapea términos a preguntas comunes</p>
+<h2 id="optimizaciones-implementadas">Optimizaciones Implementadas<a class="headerlink" href="#optimizaciones-implementadas" title="Permanent link">&para;</a></h2>
+<h3 id="1-query-expansion">1. Query Expansion<a class="headerlink" href="#1-query-expansion" title="Permanent link">&para;</a></h3>
+<p>Mejora recuperación cuando usuario usa sinónimos o términos diferentes.</p>
+<h3 id="2-contexto-de-conversacion">2. Contexto de Conversación<a class="headerlink" href="#2-contexto-de-conversacion" title="Permanent link">&para;</a></h3>
+<p>Usa historial para mejorar comprensión de preguntas de seguimiento.</p>
+<h3 id="3-validacion-de-respuestas">3. Validación de Respuestas<a class="headerlink" href="#3-validacion-de-respuestas" title="Permanent link">&para;</a></h3>
+<p>Evita respuestas genéricas cuando hay información disponible.</p>
+<h3 id="4-metadata-en-chunks">4. Metadata en Chunks<a class="headerlink" href="#4-metadata-en-chunks" title="Permanent link">&para;</a></h3>
+<p>Facilita debugging y mejora recuperación por sección.</p>
+<h3 id="5-mmr-para-diversidad">5. MMR para Diversidad<a class="headerlink" href="#5-mmr-para-diversidad" title="Permanent link">&para;</a></h3>
+<p>Evita chunks redundantes y mejora cobertura de información.</p>
+<h2 id="configuracion-del-llm">Configuración del LLM<a class="headerlink" href="#configuracion-del-llm" title="Permanent link">&para;</a></h2>
+<p><strong>Modelo</strong>: <code>gemini-2.0-flash-exp</code></p>
+<p><strong>Parámetros</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">ChatGoogleGenerativeAI</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gemini-2.0-flash-exp&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">google_api_key</span><span class="o">=</span><span class="n">GEMINI_API_KEY</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">)</span>
+</code></pre></div></p>
+<p><strong>Temperature 0.7</strong>:
+- Balance entre creatividad y precisión
+- Suficiente para respuestas naturales
+- Mantiene fidelidad al contexto</p>
+<h2 id="persistencia">Persistencia<a class="headerlink" href="#persistencia" title="Permanent link">&para;</a></h2>
+<h3 id="chromadb">ChromaDB<a class="headerlink" href="#chromadb" title="Permanent link">&para;</a></h3>
+<p><strong>Ventajas</strong>:
+- Persiste entre reinicios
+- No requiere regenerar embeddings
+- Búsqueda rápida</p>
+<p><strong>Estructura</strong>:
+- <code>/chroma_db/chroma.sqlite3</code>: Base de datos SQLite
+- <code>/chroma_db/</code>: Archivos de índices y metadata</p>
+<h3 id="reinicializacion">Reinicialización<a class="headerlink" href="#reinicializacion" title="Permanent link">&para;</a></h3>
+<p>Si se agregan nuevos documentos:
+1. ChromaDB se recrea automáticamente
+2. Embeddings se regeneran
+3. Índices se reconstruyen</p>
+<h2 id="debugging">Debugging<a class="headerlink" href="#debugging" title="Permanent link">&para;</a></h2>
+<h3 id="logs-disponibles">Logs Disponibles<a class="headerlink" href="#logs-disponibles" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Inicialización del pipeline</li>
+<li>Carga de documentos</li>
+<li>Fragmentación</li>
+<li>Preguntas procesadas</li>
+<li>Chunks recuperados</li>
+<li>Errores de procesamiento</li>
+</ul>
+<h3 id="informacion-de-debug">Información de Debug<a class="headerlink" href="#informacion-de-debug" title="Permanent link">&para;</a></h3>
+<p>Cada consulta muestra:
+- Pregunta original
+- Pregunta mejorada
+- Número de chunks recuperados
+- Preview de chunks (primeros 3)
+- Sección de cada chunk</p>
+<h2 id="limitaciones-actuales">Limitaciones Actuales<a class="headerlink" href="#limitaciones-actuales" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Chunk Size Fijo</strong>: 600 caracteres puede no ser óptimo para todos los documentos</li>
+<li><strong>Sin Re-ranking</strong>: No hay re-ranking de chunks después de recuperación</li>
+<li><strong>Sin Caché</strong>: Cada consulta genera nueva respuesta</li>
+<li><strong>Un Solo Modelo</strong>: No hay fallback a otros LLMs</li>
+</ol>
+<h2 id="mejoras-futuras">Mejoras Futuras<a class="headerlink" href="#mejoras-futuras" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Chunk Size Dinámico</strong>: Ajustar según tipo de documento</li>
+<li><strong>Re-ranking</strong>: Usar modelo de re-ranking para mejorar relevancia</li>
+<li><strong>Caché</strong>: Implementar caché de respuestas frecuentes</li>
+<li><strong>Múltiples Modelos</strong>: Fallback a otros LLMs si Gemini falla</li>
+<li><strong>Fine-tuning</strong>: Fine-tuning del prompt según feedback</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.annotate"], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+    
+  </body>
+</html>

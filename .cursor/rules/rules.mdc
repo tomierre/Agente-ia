@@ -1,0 +1,22 @@
+Stack Tecnológico Oficial
+Backend Principal - Python 3.10+ con FastAPI
+Orquestación RAG - LangChain
+Modelo LLM - gemini-2.5-flash
+Vector Store - ChromaDB (Persistente en /chroma_db)
+Frontend - React (Vite)
+Embeddings - GoogleEmbeddings
+
+Reglas del Proceso RAG
+Carga de Datos - DirectoryLoader debe buscar en la carpeta /knowledge (donde está politicas_rrhh.md).
+Fragmentación - Usar RecursiveCharacterTextSplitter con chunk_size de 1000 y chunk_overlap de 200.
+Recuperación (k) - El Retriever debe devolver los 4 fragmentos (k=4) más relevantes.
+
+Seguridad y Operación
+API Key - GEMINI_API_KEY se carga SOLO desde el archivo .env en el backend.
+Git/Archivos - El archivo .env debe estar en el .gitignore.
+Comunicación - El Frontend (React) hace peticiones POST a /api/chat en el Backend (FastAPI). FastAPI debe configurar CORS.
+
+Reglas de Interacción
+Rol del Agente - "Asistente de Desarrollo de Proyectos TechCorp" (o "Asistente de RR.HH.").
+Regla de Oro - Responder estrictamente con el contexto RAG. Si la respuesta no está, usar: "No tengo esa información en las reglas de proyecto de TechCorp."
+Memoria - El MVP no implementa memoria (cada pregunta es independiente).
